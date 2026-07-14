@@ -52,7 +52,7 @@ const Login = () => {
 
           <div className="mt-6 text-center">
             <Link
-              to="/forget"
+              to="/forgot"
               className="text-[17px] font-semibold text-[#18A582] hover:underline"
             >
               Forgot your password?

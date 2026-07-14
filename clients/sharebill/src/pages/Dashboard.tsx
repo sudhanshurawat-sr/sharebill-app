@@ -1,11 +1,14 @@
 import AppHeader from "@/components/AppHeader"
 import Sidebar from "@/components/Sidebar"
-import React from "react"
+import React, { useState } from "react"
 import { ImMenu } from "react-icons/im"
 import { FaChartBar } from "react-icons/fa"
 import { Link } from "react-router-dom"
+import androidlogo from ".././assets/images/Androidlogo.svg"
+import applogo from ".././assets/images/appStorelogo.svg"
 
 const Dashboard = () => {
+  const [dasboard, setDashboard] = useState("list")
   return (
     <>
       <AppHeader />
@@ -44,33 +47,86 @@ const Dashboard = () => {
               * You have balances in multiple currencies.
             </div>
           </section>
-          <section className="flex justify-between px-4 py-3">
+          <section className="flex justify-between px-4 py-3 ">
             <h1 className="font-semibold tracking-tight text-[#999999] uppercase">
               you owe
             </h1>
-            <div className="flex">
-              <button className="flex items-center gap-0.5 rounded-l border-t border-b border-l border-[#e0dfdf] bg-[#EEEEEE] px-1 text-[12px] text-[#333333]">
-                <ImMenu className="text-[14px]" /> <span>view as list</span>
+            <div className="flex  ml-10">
+              <button
+                onClick={() => setDashboard("list")}
+                className={`flex items-center gap-0.5 rounded-l border-t border-b border-l px-1 text-[12px] ${
+                  dasboard === "list"
+                    ? "border-[#e0dfdf] bg-[#EEEEEE] text-[#333333]"
+                    : "border-[#DDDDDD] text-[#b1afaf]"
+                }`}
+              >
+                <ImMenu className="text-[16px]" /> <span>view as list</span>
               </button>
-              <button className="flex items-center gap-0.5 rounded-r border-t border-r border-b border-[#e0dfdf] bg-[#EEEEEE] px-1 text-[12px] text-[#333333]">
-                <FaChartBar className="text-[14px]" /> <span>view chart</span>
+              <button
+                onClick={() => setDashboard("chart")}
+                className={`flex items-center gap-0.5 rounded-r border-t border-r border-b px-1 text-[12px] ${
+                  dasboard === "chart"
+                    ? "border-[#e0dfdf] bg-[#EEEEEE] text-[#333333]"
+                    : "border-[#DDDDDD] text-[#b1afaf]"
+                }`}
+              >
+                <FaChartBar className="text-[15px]" /> <span>view chart</span>
               </button>
             </div>
             <h1 className="font-semibold tracking-tight text-[#999999] uppercase">
               you are owed
             </h1>
           </section>
-          <section className="flex justify-between px-3">
-            <div className="rounded bg-[#FF652F] pl-30 pr-1 text-white">
-              <Link to="/friends/" className=" flex flex-col space-y-[-4px] ">
-                <span className="font-semibold text-base text-end">Mannujjwal R.</span>
-                <span className="text-end text-[14px] ">INR250.00</span>
-              </Link>
-            </div>
-            <span className="tracking-tight text-[#999999]">
-              You are not owed anything
-            </span>
+          <section className="flex justify-between px-3  mt-1.5 ">
+            {dasboard === "chart" ? (
+              <>
+                <div className="rounded bg-[#FF652F] pr-1 pl-22 text-white">
+                  <Link
+                    to="/friends/"
+                    className="flex cursor-pointer flex-col hover:underline py-1"
+                  >
+                    <span className="text-end text-base font-semibold leading-none">
+                      Mannujjwal R.
+                    </span>
+                    <span className="text-end text-[14px]">INR250.00</span>
+                  </Link>
+                </div>
+                <span className="tracking-tight text-[#999999] py-1.5">
+                  You are not owed anything
+                </span>
+              </>
+            ) : (
+              <>
+                <Link to="/friends/" className="flex items-center gap-3 border-r border-[#ecebeb] py-1.5  flex-1 hover:bg-gray-50">
+                  <div className="h-8 w-8 rounded-full border border-black bg-gray-700">
+                    {/* <img src={} alt="" /> */}
+                  </div>
+                  <div className=" flex flex-col">
+                    <span className="text-base leading-none">Mannujjwal Rathore</span>
+                    <span className="flex gap-0.5 text-end text-[14px] font-semibold text-orange-600">
+                      {" "}
+                      <p className="text-sm font-normal">you owe</p>INR250.00
+                    </span>
+                  </div>
+                </Link>
+                <span className="tracking-tight text-[#999999] flex-1 py-1.5 text-end">
+                  You are not owed anything
+                </span>
+              </>
+            )}
           </section>
+        </div>
+        <div className="w-45">
+          <h1 className="mt-3.5 text-[13px] font-semibold text-[#999999] uppercase">
+            splitwise on the go
+          </h1>
+          <p className="text-[13px] tracking-tight text-[#333333]">
+            Get the free Splitwise app and add IOUs from anywhere:
+          </p>
+          <div className="mt-2 flex flex-col gap-2">
+            <img src={applogo} alt="" className="" />
+            <img src={androidlogo} alt="" />
+          </div>
         </div>
       </section>
     </>
