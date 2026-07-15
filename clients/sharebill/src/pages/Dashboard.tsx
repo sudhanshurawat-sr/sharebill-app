@@ -6,6 +6,7 @@ import { FaChartBar } from "react-icons/fa"
 import { Link } from "react-router-dom"
 import androidlogo from ".././assets/images/Androidlogo.svg"
 import applogo from ".././assets/images/appStorelogo.svg"
+import avatarblue from ".././assets/images/avatar-blue.png"
 
 const Dashboard = () => {
   const [dasboard, setDashboard] = useState("list")
@@ -47,11 +48,11 @@ const Dashboard = () => {
               * You have balances in multiple currencies.
             </div>
           </section>
-          <section className="flex justify-between px-4 py-3 ">
+          <section className="flex justify-between px-4 py-3">
             <h1 className="font-semibold tracking-tight text-[#999999] uppercase">
               you owe
             </h1>
-            <div className="flex  ml-10">
+            <div className="ml-10 flex">
               <button
                 onClick={() => setDashboard("list")}
                 className={`flex items-center gap-0.5 rounded-l border-t border-b border-l px-1 text-[12px] ${
@@ -77,39 +78,47 @@ const Dashboard = () => {
               you are owed
             </h1>
           </section>
-          <section className="flex justify-between px-3  mt-1.5 ">
+          <section className="mt-1.5 flex justify-between px-3">
             {dasboard === "chart" ? (
               <>
                 <div className="rounded bg-[#FF652F] pr-1 pl-22 text-white">
                   <Link
                     to="/friends/"
-                    className="flex cursor-pointer flex-col hover:underline py-1"
+                    className="flex cursor-pointer flex-col py-1 hover:underline"
                   >
-                    <span className="text-end text-base font-semibold leading-none">
+                    <span className="text-end text-base leading-none font-semibold">
                       Mannujjwal R.
                     </span>
                     <span className="text-end text-[14px]">INR250.00</span>
                   </Link>
                 </div>
-                <span className="tracking-tight text-[#999999] py-1.5">
+                <span className="py-1.5 tracking-tight text-[#999999]">
                   You are not owed anything
                 </span>
               </>
             ) : (
               <>
-                <Link to="/friends/" className="flex items-center gap-3 border-r border-[#ecebeb] py-1.5  flex-1 hover:bg-gray-50">
-                  <div className="h-8 w-8 rounded-full border border-black bg-gray-700">
-                    {/* <img src={} alt="" /> */}
+                <Link
+                  to="/friends/"
+                  className="flex flex-1 items-center gap-3 border-r border-[#ecebeb] py-1.5 hover:bg-gray-50"
+                >
+                  <div className="h-8 w-8 rounded-full border border-gray-300 bg-gray-700">
+                    <img
+                      src={avatarblue}
+                      alt=""
+                      className="rounded-full object-cover"
+                    />
                   </div>
-                  <div className=" flex flex-col">
-                    <span className="text-base leading-none">Mannujjwal Rathore</span>
+                  <div className="flex flex-col">
+                    <span className="text-base leading-none text-black">
+                      Mannujjwal Rathore
+                    </span>
                     <span className="flex gap-0.5 text-end text-[14px] font-semibold text-orange-600">
-                      {" "}
                       <p className="text-sm font-normal">you owe</p>INR250.00
                     </span>
                   </div>
                 </Link>
-                <span className="tracking-tight text-[#999999] flex-1 py-1.5 text-end">
+                <span className="flex-1 py-1.5 text-end tracking-tight text-[#999999]">
                   You are not owed anything
                 </span>
               </>
