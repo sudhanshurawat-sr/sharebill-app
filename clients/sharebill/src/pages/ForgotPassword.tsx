@@ -7,7 +7,7 @@ const ForgotPassword = () => {
   const [resetMethod, setResetMethod] = useState("email")
 
   return (
-    <section className="ju flex min-h-screen flex-col">
+    <section className=" flex min-h-screen flex-col">
       <div className="flex w-full items-center justify-around border bg-[#5BC5A7] py-2.5 shadow-sm">
         <div className="flex cursor-pointer items-center gap-2 font-bold text-white">
           <img src={logo} alt="Sharebill Logo" className="h-6" />

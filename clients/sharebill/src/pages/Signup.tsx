@@ -5,18 +5,18 @@ import { Link } from "react-router-dom"
 
 const Signup = () => {
   const [name, setName] = useState("")
-  const [showFields, setShowFields] = useState(false);
+  const [showFields, setShowFields] = useState(false)
 
   const handleNameChange = (e) => {
-    setName(e.target.value);
+    setName(e.target.value)
 
-  if (e.target.value.trim().length > 0 && !showFields) {
-      setShowFields(true);
+    if (e.target.value.trim().length > 0 && !showFields) {
+      setShowFields(true)
     }
-  };
+  }
 
   return (
-    <div className="mt-20 flex min-h-screen w-full justify-center gap-5 px-4 font-sans text-gray-700">
+    <div className="mt-20 flex  flex-grow w-full justify-center gap-5 px-4 font-sans text-gray-700">
       <Link to="/home" className=" ">
         <img src={primarylogo} alt="" className="h-50 object-contain" />
       </Link>
@@ -26,7 +26,7 @@ const Signup = () => {
         </h2>
 
         <form>
-          <div className="mb-6">
+          <div >
             <label className="mb-2 block text-xl font-semibold">
               Hi there! My name is
             </label>
@@ -40,9 +40,7 @@ const Signup = () => {
 
           <div
             className={`overflow-hidden transition-all duration-2000 ease-out ${
-             showFields
-                ? "max-h-125 opacity-100"
-                : "max-h-0 opacity-0"
+              showFields ? "max-h-125 opacity-100" : "max-h-0 opacity-0"
             }`}
           >
             <div className="mb-6">
@@ -69,7 +67,7 @@ const Signup = () => {
           <div className="mt-5 mb-6 flex items-center gap-3">
             <button
               type="submit"
-              className="rounded border border-orange-600 bg-[#FF652F] px-3 py-2 text-[24px] font-medium text-white transition-colors hover:bg-[#ff490d] active:scale-95"
+              className="rounded border border-orange-600 bg-[#FF652F] px-3 py-2 text-[24px] font-medium text-white transition-colors hover:bg-[#ff490d] shadow-[inset_0_1px_0_rgba(255,255,255,0.4)] active:scale-95"
             >
               Sign me up!
             </button>

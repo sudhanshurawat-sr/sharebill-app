@@ -18,14 +18,14 @@ const Dashboard = () => {
         <div className="w-140 border border-gray-300 shadow-[0_0_12px] shadow-black/20">
           <section className="bg-[#EEEEEE]">
             <div className="flex items-center justify-between px-4 py-3">
-              <h1 className="text-2xl font-semibold text-[#333333]">
+              <h1 className="text-2xl font-semibold tracking-tight text-[#333333]">
                 Dashboard
               </h1>
               <div className="flex gap-2">
-                <button className="rounded border border-orange-600 border-b-[#bd3808] bg-[#FF652F] px-3 py-1.5 text-[15px] tracking-tight text-white text-shadow-2xs active:scale-95">
+                <button className="rounded border border-orange-600 border-b-[#bd3808] bg-[#FF652F] px-3 py-1.5 text-[15px] tracking-tight text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.4)] text-shadow-2xs active:scale-95">
                   Add an expense
                 </button>
-                <button className="rounded border border-[#44bd9b] border-b-[#39A385] bg-[#5BC5A7] px-3 py-1.5 text-[15px] text-white text-shadow-2xs active:scale-95">
+                <button className="rounded border border-[#44bd9b] border-b-[#39A385] bg-[#5BC5A7] px-3 py-1.5 text-[15px] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.4)] text-shadow-2xs active:scale-95">
                   Settle up
                 </button>
               </div>

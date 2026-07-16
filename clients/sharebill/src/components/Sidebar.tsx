@@ -8,10 +8,10 @@ import { ImUser } from "react-icons/im"
 
 const Sidebar = () => {
   const navLinks = ({ isActive }) =>
-    `flex cursor-pointer items-center gap-1 px-1.5 py-0.5 hover:bg-[#EEEEEE] border-l-6 transition-colors ${
+    `flex cursor-pointer items-center gap-1 px-1.5 py-0.5 hover:bg-[#EEEEEE] border-l-6 transition-colors  ${
       isActive
-        ? "border-[#5BC5A7] text-[#5BC5A7] font-semibold"
-        : "border-transparent text-[#999999]"
+        ? "border-[#5BC5A7] text-[#5BC5A7] font-semibold "
+        : "border-transparent text-[#999999] hover:text-gray-600"
     }`
 
   return (
@@ -24,10 +24,10 @@ const Sidebar = () => {
       <NavLink
         to="/activity"
         className={({ isActive }) =>
-          `flex cursor-pointer items-center gap-1 border-l-6 px-1.5 py-0.5 transition-colors hover:bg-[#EEEEEE] ${
+          `flex cursor-pointer items-center gap-1 border-l-6 px-1.5 py-0.5 transition-colors hover:bg-[#EEEEEE]  ${
             isActive
               ? "border-[#5BC5A7] font-semibold text-[#5BC5A7]"
-              : "border-transparent text-orange-500"
+              : "border-transparent text-orange-500 "
           }`
         }
       >
@@ -41,7 +41,7 @@ const Sidebar = () => {
           `mt-2.5 flex cursor-pointer items-center gap-1 border-l-6 px-1.5 py-0.5 transition-colors hover:bg-[#EEEEEE] ${
             isActive
               ? "border-[#5BC5A7] font-semibold text-[#5BC5A7]"
-              : "border-transparent text-[#999999]"
+              : "border-transparent text-[#999999] hover:text-gray-600"
           }`
         }
       >
@@ -49,11 +49,11 @@ const Sidebar = () => {
         <span className="font-sans text-sm tracking-tight">All expenses</span>
       </NavLink>
 
-      <section>
-        <div className="flex cursor-pointer items-center justify-between border border-b-gray-200 bg-gray-100 px-1 hover:bg-[#EEEEEE]">
-          <span className="text-[12px] text-[#CCCCCC] uppercase">groups</span>
+      <section className="px-1">
+        <div className="flex cursor-pointer items-center justify-between border border-b-gray-200 bg-gray-100 px-1 hover:bg-[#EEEEEE] hover:text-gray-600 ">
+          <span className="text-[11px] text-[#CCCCCC] uppercase ">groups</span>
           <span className="flex items-center gap-0.5 text-[11px] text-[#CCCCCC] hover:text-[#5BC5A7]">
-            <p className="text-base font-semibold">+</p> add
+            <p className="text-base font-semibold leading-none">+</p> add
           </span>
         </div>
 
@@ -63,17 +63,17 @@ const Sidebar = () => {
         </NavLink>
       </section>
 
-      <section>
-        <div className="flex cursor-pointer items-center justify-between border border-b-gray-200 bg-gray-100 px-1 hover:bg-[#EEEEEE]">
-          <span className="text-[12px] text-[#CCCCCC] uppercase">friends</span>
+      <section className="px-1">
+        <div className="flex cursor-pointer items-center justify-between border border-b-gray-200 bg-gray-100 px-1  hover:bg-[#EEEEEE]">
+          <span className="text-[11px] text-[#CCCCCC] uppercase">friends</span>
           <span className="flex items-center gap-0.5 text-[11px] text-[#CCCCCC] hover:text-[#5BC5A7]">
-            <p className="text-base font-semibold">+</p> add
+            <p className="text-base font-semibold leading-none">+</p> add
           </span>
         </div>
 
-        <NavLink to="/friends" className={navLinks}>
+        <NavLink to="/friends" className={navLinks} >
           <ImUser className="text-sm" />
-          <span className="text-sm">Mannujjwal Rathore</span>
+          <span className="text-[13px] ">Mannujjwal Rathore</span>
         </NavLink>
       </section>
 
